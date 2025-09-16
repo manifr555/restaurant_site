@@ -1,0 +1,18 @@
+{% extends 'restaurant/base.html' %}
+{% block content %}
+<h1 class="mb-4">🛒 عربة التسوق</h1>
+{% if order.items.all %}
+  {% for it in order.items.all %}
+    <div class="card mb-3 p-3">
+      <h5>{{ it.menu_item.name }}</h5>
+      <p>الكمية: {{ it.quantity }} — المجموع: {{ it.total }}</p>
+    </div>
+  {% endfor %}
+  <div class="alert alert-warning fs-5">
+    <strong>الإجمالي: {{ order.total }}</strong>
+  </div>
+  <a href="/checkout/" class="btn btn-custom">✅ الانتقال للدفع</a>
+{% else %}
+  <div class="alert alert-info">العربة فارغة.</div>
+{% endif %}
+{% endblock %}

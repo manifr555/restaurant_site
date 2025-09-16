@@ -1,0 +1,10 @@
+{% extends 'restaurant/base.html' %}
+{% block content %}
+<h2 class="mb-4">🔑 تسجيل الدخول</h2>
+<form method="post" class="card p-4">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-custom w-100">دخول</button>
+</form>
+<p class="mt-3">ليس لديك حساب؟ <a href="/signup/">سجّل الآن</a></p>
+{% endblock %}

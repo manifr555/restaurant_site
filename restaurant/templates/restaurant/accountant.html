@@ -1,0 +1,36 @@
+{% extends 'restaurant/base.html' %}
+{% block content %}
+<h1 class="mb-4">📊 لوحة الحسابات</h1>
+{% for table in tables %}
+  <div class="card mb-4 p-3">
+    <h3>🪑 الطاولة {{ table.number }}</h3>
+    {% for order in table.order_set.all %}
+      <div class="border-top pt-2 mt-2">
+        <p>الطلب #{{ order.id }} — المجموع: {{ order.total }} — مكتمل: {{ order.paid }}</p>
+        {% if order.plan %}
+          <p>خطة الأقساط: {{ order.plan.installments }} أقساط بمجموع {{ order.plan.total_amount }}</p>
+          <ul class="list-group">
+            {% for inst in order.plan.installments_list.all %}
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                💵 قسط {{ inst.number }} — {{ inst.amount }}
+                <span>
+                  {% if inst.paid %}
+                    ✅ مدفوع
+                  {% else %}
+                    ⏳ معلق 
+                    <a href="/pay-installment/{{ inst.id }}/" class="btn btn-sm btn-custom ms-2">سداد</a>
+                  {% endif %}
+                </span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    {% empty %}
+      <p>لا توجد طلبات للطاولة.</p>
+    {% endfor %}
+  </div>
+{% empty %}
+  <div class="alert alert-secondary">لا توجد طاولات مسجلة.</div>
+{% endfor %}
+{% endblock %}

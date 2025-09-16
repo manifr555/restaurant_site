@@ -1,0 +1,18 @@
+{% extends 'restaurant/base.html' %}
+{% block content %}
+<h1 class="mb-4">💳 الدفع</h1>
+<div class="alert alert-dark fs-5">إجمالي الطلب: <strong>{{ order.total }}</strong></div>
+<form method="post" class="card p-4">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">رقم الطاولة:</label>
+    {{ form.table_number }}
+  </div>
+  <div class="mb-3">
+    <label class="form-label">عدد الأقساط:</label>
+    {{ form.installments }}
+  </div>
+  <button class="btn btn-custom">💰 إنشاء خطة الدفع</button>
+</form>
+<p class="text-muted mt-3">⚠️ هذه نسخة تجريبية — الدفع الحقيقي يحتاج دمج بوابة دفع.</p>
+{% endblock %}
